@@ -181,6 +181,8 @@ labels = ['0-50k', '50-100k', '100-150k', '>150k']
 
 df['Bracket'] = pd.cut(df['ConvertedComp'], bins=bins, labels=labels)
 
+print(df)
+
 
 
 print("16.)")

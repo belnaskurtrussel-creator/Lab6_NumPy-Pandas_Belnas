@@ -3,9 +3,9 @@ import numpy as np
 import re
 import os
 
-# =========================
-# LOAD DATASET (SAFE)
-# =========================
+ 
+# LOAD DATASET 
+ 
 
 file_path = "Most Popular Programming Languages.csv"
 
@@ -20,9 +20,9 @@ df = pd.read_csv(file_path)
 df.columns = df.columns.str.strip()
 df['Month'] = pd.to_datetime(df['Month'], errors='coerce')
 
-# =========================
+ 
 # LANGUAGE ASSIGNMENT
-# =========================
+ 
 
 student_id = "YOUR_ID_291"
 
@@ -41,9 +41,9 @@ lang_B = languages[(index + 1) % 10]
 print("Assigned Language A:", lang_A)
 print("Assigned Language B:", lang_B)
 
-# =========================
+ 
 # FIND COLUMNS SAFELY
-# =========================
+ 
 
 def find_col(lang):
     for c in df.columns:
@@ -58,9 +58,9 @@ col_B = find_col(lang_B)
 df[col_A] = pd.to_numeric(df[col_A], errors='coerce')
 df[col_B] = pd.to_numeric(df[col_B], errors='coerce')
 
-# =========================
+ 
 # PART 1: GROWTH ANALYSIS
-# =========================
+ 
 
 part1 = df[['Month', col_A]].copy()
 part1.rename(columns={col_A: "Popularity"}, inplace=True)
@@ -92,9 +92,9 @@ overall_growth = (
 
 print("Overall Growth %:", overall_growth)
 
-# =========================
+ 
 # PART 2: LIFECYCLE
-# =========================
+ 
 
 part2 = part1.copy()
 
@@ -116,9 +116,9 @@ print("\n--- PART 2 SUMMARY ---")
 print(part2["Lifecycle_Phase"].value_counts())
 print("Dominant Stage:", part2["Lifecycle_Phase"].value_counts().idxmax())
 
-# =========================
+ 
 # PART 3: COMPARISON
-# =========================
+ 
 
 comp = df[['Month', col_A, col_B]].copy()
 comp.columns = ['Month', 'A', 'B']
